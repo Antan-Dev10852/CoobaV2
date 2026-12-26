@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "cooba",
+  "version": "${version}",
+  "name": "Cobblemon Out of Battle Abilities",
+  "description": "Adds out-of-battle effects for selected Cobblemon abilities.",
+  "icon": "assets/cooba/icon.png",
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "antan.cooba.fabric.CoobaFabric"
+    ]
+  },
+  "mixins": [
+    "cooba.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "cobblemon": ">=1.8.0"
+  }
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <bytecodeTargetLevel target="21" />
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="cooba.common" options="-AoutRefMapFile=C:\Modding\Cooba\common\build\classes\java\main\cooba-common-common-refmap.json -AdefaultObfuscationEnv=named:intermediary -Aquiet=true -AoutMapFileNamedIntermediary=C:\Modding\Cooba\common\build\loom-cache\mixin-map-loom.mappings.1_21_1.layered+hash.40359-v2.main.tiny -AinMapFileNamedIntermediary=C:\Users\Gaming\.gradle\caches\fabric-loom\1.21.1\loom.mappings.1_21_1.layered+hash.40359-v2\mappings.tiny" />
+      <module name="cooba.common.main" options="-AoutRefMapFile=C:\Modding\Cooba\common\build\classes\java\main\cooba-common-common-refmap.json -AdefaultObfuscationEnv=named:intermediary -Aquiet=true -AoutMapFileNamedIntermediary=C:\Modding\Cooba\common\build\loom-cache\mixin-map-loom.mappings.1_21_1.layered+hash.40359-v2.main.tiny -AinMapFileNamedIntermediary=C:\Users\Gaming\.gradle\caches\fabric-loom\1.21.1\loom.mappings.1_21_1.layered+hash.40359-v2\mappings.tiny" />
+      <module name="cooba.common.test" options="-AoutRefMapFile=C:\Modding\Cooba\common\build\classes\java\test\test-cooba-common-common-refmap.json -AdefaultObfuscationEnv=named:intermediary -Aquiet=true -AoutMapFileNamedIntermediary=C:\Modding\Cooba\common\build\loom-cache\mixin-map-loom.mappings.1_21_1.layered+hash.40359-v2.test.tiny -AinMapFileNamedIntermediary=C:\Users\Gaming\.gradle\caches\fabric-loom\1.21.1\loom.mappings.1_21_1.layered+hash.40359-v2\mappings.tiny" />
+      <module name="cooba.fabric" options="-AoutRefMapFile=C:\Modding\Cooba\fabric\build\classes\java\main\cooba-fabric-fabric-refmap.json -AdefaultObfuscationEnv=named:intermediary -Aquiet=true -AoutMapFileNamedIntermediary=C:\Modding\Cooba\fabric\build\loom-cache\mixin-map-loom.mappings.1_21_1.layered+hash.40359-v2.main.tiny -AinMapFileNamedIntermediary=C:\Users\Gaming\.gradle\caches\fabric-loom\1.21.1\loom.mappings.1_21_1.layered+hash.40359-v2\mappings.tiny" />
+      <module name="cooba.fabric.main" options="-AoutRefMapFile=C:\Modding\Cooba\fabric\build\classes\java\main\cooba-fabric-fabric-refmap.json -AdefaultObfuscationEnv=named:intermediary -Aquiet=true -AoutMapFileNamedIntermediary=C:\Modding\Cooba\fabric\build\loom-cache\mixin-map-loom.mappings.1_21_1.layered+hash.40359-v2.main.tiny -AinMapFileNamedIntermediary=C:\Users\Gaming\.gradle\caches\fabric-loom\1.21.1\loom.mappings.1_21_1.layered+hash.40359-v2\mappings.tiny" />
+      <module name="cooba.fabric.test" options="-AoutRefMapFile=C:\Modding\Cooba\fabric\build\classes\java\test\test-cooba-fabric-fabric-refmap.json -AdefaultObfuscationEnv=named:intermediary -Aquiet=true -AoutMapFileNamedIntermediary=C:\Modding\Cooba\fabric\build\loom-cache\mixin-map-loom.mappings.1_21_1.layered+hash.40359-v2.test.tiny -AinMapFileNamedIntermediary=C:\Users\Gaming\.gradle\caches\fabric-loom\1.21.1\loom.mappings.1_21_1.layered+hash.40359-v2\mappings.tiny" />
+    </option>
+  </component>
+</project>

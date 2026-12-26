@@ -1,0 +1,34 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MIT"
+
+[[mods]]
+modId = "cooba"
+version = "${version}"
+displayName = "Cobblemon Out of Battle Abilities"
+description = "Adds out-of-battle effects for selected Cobblemon abilities."
+logoFile = "assets/cooba/icon.png"
+
+[[mixins]]
+config = "cooba.mixins.json"
+
+[[dependencies.cooba]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.cooba]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.cooba]]
+modId = "cobblemon"
+type = "required"
+versionRange = "[1.8.0,)"
+ordering = "AFTER"
+side = "BOTH"

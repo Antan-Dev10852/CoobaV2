@@ -1,0 +1,94 @@
+COOBA CONFIG GUIDE
+==================
+This file explains every option in cooba.json. It is rewritten on startup, so do not edit it.
+Edit cooba.json, then run /cooba reload (operators only) or restart the server.
+If cooba.json has a typo, the file is left untouched, the error is shown with its line and
+column, and the previous settings stay active. Values that are out of range are corrected
+and listed in the server log.
+
+Ability names are not case sensitive and spaces are ignored ("Arena Trap" = "arenatrap").
+Chances are 0.0 to 1.0 (0.5 = 50 percent). Percent options are 0 to 100.
+A multiplier below 1 makes a delay shorter; above 1 makes it longer.
+
+general
+  enabled                  Master switch for the whole mod.
+  sendActivationMessages   Chat message when an encounter-rate ability becomes active.
+  sendProcMessages         Action-bar messages when Honey Gather, Pickup or Synchronize trigger.
+  checkWholeParty          false = only the lead Pokemon counts. true = every party Pokemon counts.
+  nonLeadStrength          0.0 to 1.0. How strong a non-lead Pokemon's ability is when checkWholeParty is true.
+                           Multipliers move toward 1 and chances shrink by this factor. 0 disables non-lead effects.
+  debugLogging             Extra log output when Cobblemon data cannot be read.
+  abilityCheckIntervalTicks  How often the party is checked (20 ticks = 1 second). Higher is cheaper.
+
+encounter
+  enabled                        Switch for all wild encounter effects.
+  increasedRateAbilities         Abilities that make wild encounters come faster.
+  increasedRateDelayMultiplier   Spawn delay multiplier for those abilities (0.5 = twice as often).
+  decreasedRateAbilities         Abilities that make wild encounters come slower.
+  decreasedRateDelayMultiplier   Spawn delay multiplier for those abilities (8 = one eighth as often).
+  abilityDelayMultipliers        Per-ability override, for example {"noguard": 0.7}. Beats the two values above.
+  levelMatchAbilities            Wild Pokemon get the level of the Pokemon that has the ability.
+  typeForcingAbilities           Ability to type, for example {"static": "electric"}. Favors that type in spawns.
+  typeForceChance                Chance that the favored type is used for a spawn.
+  typeForceRadius                Only applies when the spawn is within this many blocks of the player.
+  attributionRadius              A spawn is credited to the nearest player within this many blocks.
+  genderLureAbilities            Abilities that push a wild Pokemon to the opposite gender of yours.
+  genderLureChance               Chance for the gender lure to apply.
+  genderLureTrigger              "spawn" (the wild Pokemon spawns that way) or "capture" (changed when caught).
+  spawnReductionAbilities        Abilities that remove some weak spawns.
+  spawnReductionChance           Chance a spawn from a listed bucket is skipped.
+  spawnReductionBuckets          Spawn buckets that can be skipped, for example common and uncommon.
+  shinyLureAbilities             Abilities that raise shiny odds. Empty by default, so it is off.
+  shinyLureChance                Chance per spawn that the wild Pokemon becomes shiny.
+
+  Spawn values set on purpose by a datapack (a fixed gender, nature or shiny state) are never overridden.
+
+itemDrop
+  enabled                  Switch for the item drop bonus.
+  abilities                Abilities that raise wild drop chances.
+  dropChanceMultiplier     Multiplier applied to every item drop chance.
+  abilityMultipliers       Per-ability override, for example {"superluck": 3.0}.
+  maxDropChancePercent     Raised chances never go above this. Chances already higher are left alone.
+
+fishing
+  enabled                       Switch for the fishing bonus.
+  abilities                     Abilities that shorten Poke Rod bite time.
+  biteTimeMultiplier            Bite time multiplier (0.5 = half the wait).
+  abilityBiteTimeMultipliers    Per-ability override. Add any ability to "abilities" and give it a value here,
+                                for example {"magnetpull": 0.7}.
+
+battleRewards
+  enabled                  Switch for rewards after a won battle. Applies to every Pokemon in your party.
+  honeyGather
+    enabled                  Switch for Honey Gather.
+    abilities                Abilities that count as Honey Gather.
+    item                     Item identifier that is given, for example minecraft:honey_bottle.
+    levelStep                Every this many levels adds one step of chance.
+    chancePercentPerStep     Percent chance added per step.
+    maxChancePercent         Upper limit of the chance.
+    onlyWhenHeldItemEmpty    true = never replaces a held item. false = swaps it and returns the old item to you.
+  pickup
+    enabled                  Switch for Pickup.
+    abilities                Abilities that count as Pickup.
+    chancePercent            Percent chance after each won battle.
+    onlyWhenHeldItemEmpty    Same as above.
+    useBuiltInItemPool       Use the built-in list of eligible items.
+    additionalItems          Extra item identifiers to add to the pool.
+    excludedItems            Item identifiers to remove from the pool.
+
+synchronize
+  enabled     Switch for Synchronize.
+  abilities   Abilities that count as Synchronize.
+  trigger     "capture" (applies when a Pokemon is caught) or "spawn" (the wild Pokemon spawns with your nature).
+  chance      Chance that Synchronize applies.
+
+messages
+  Text shown to players. Use {pokemon}, {item}, {nature} and {ability} where they are listed in the default text.
+  An empty string turns that message off.
+  Each player can also hide action-bar messages for themselves with /cooba messages off.
+
+Commands
+  /cooba status        Shows the effects and numbers that currently apply to you.
+  /cooba messages      Shows, or with on / off sets, your action-bar messages.
+  /cooba reload        Reloads cooba.json (operators).
+  /cooba diagnostics   Shows the Cobblemon version check and which hooks are active (operators).
