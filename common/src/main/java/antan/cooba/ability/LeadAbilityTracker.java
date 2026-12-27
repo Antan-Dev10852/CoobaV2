@@ -80,7 +80,8 @@ public final class LeadAbilityTracker {
     }
 
     private static void announce(ServerPlayer player, List<TrackedAbility> current, List<TrackedAbility> previous, CoobaConfig config) {
-        if (!config.general.sendActivationMessages || !config.encounter.enabled) {
+        if (!config.general.sendActivationMessages || !config.encounter.enabled
+            || AbilityEffects.encounterDelayMultiplier(player.getUUID()) >= 1.0) {
             return;
         }
         for (TrackedAbility tracked : current) {

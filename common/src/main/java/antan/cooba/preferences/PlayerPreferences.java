@@ -48,7 +48,8 @@ public final class PlayerPreferences {
                 }
             }
         } catch (IOException | RuntimeException exception) {
-            Cooba.LOGGER.warn("Could not read {}", path, exception);
+            Cooba.LOGGER.warn("Could not read {}, leaving the file untouched", path, exception);
+            file = null;
         }
     }
 

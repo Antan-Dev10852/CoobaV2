@@ -34,7 +34,8 @@ public abstract class PokemonSpawnActionMixin implements MixinMarker {
             return;
         }
         Object self = this;
-        PokemonProperties fixed = self instanceof PokemonSpawnAction action ? action.getProps() : null;
-        SpawnEffects.apply(entity, fixed);
+        if (self instanceof PokemonSpawnAction action) {
+            SpawnEffects.apply(entity, action.getProps(), action.getSpawnablePosition().getPosition());
+        }
     }
 }

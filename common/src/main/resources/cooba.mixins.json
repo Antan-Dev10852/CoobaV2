@@ -6,8 +6,8 @@
   "mixins": [
     "PlayerSpawnerMixin",
     "PokemonSpawnActionMixin",
-    "SpawnPoolMixin",
-    "DropTableMixin",
+    "SpawnSelectorMixin",
+    "PokemonDeathDropsMixin",
     "PokeRodFishingMixin"
   ],
   "injectors": {

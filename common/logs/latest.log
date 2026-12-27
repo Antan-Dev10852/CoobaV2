@@ -1,0 +1,5 @@
+[14:54:53] [Test worker/ERROR]: Could not read config, leaving the file untouched. cooba.json: Malformed JSON at line 3 column 16 path $.general.enabled
+[14:54:53] [Test worker/ERROR]: Could not read config, leaving the file untouched. cooba.json: For input string: "fast"
+[14:54:53] [Test worker/ERROR]: Could not read config, leaving the file untouched. cooba.json: End of input at line 1 column 1 path $
+[14:54:53] [Test worker/WARN]: Config: general.abilityCheckIntervalTicks was 99999 and was changed to 1200 (allowed 1 to 1200)
+[14:54:53] [Test worker/WARN]: Config: synchronize.trigger was 'sometimes' and was reset to 'capture' (allowed: spawn, capture)

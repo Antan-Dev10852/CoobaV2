@@ -9,6 +9,7 @@ import antan.cooba.util.Strength;
 import com.cobblemon.mod.common.api.pokemon.PokemonProperties;
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
 import com.cobblemon.mod.common.pokemon.Pokemon;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
@@ -20,7 +21,7 @@ public final class SpawnEffects {
     private SpawnEffects() {
     }
 
-    public static void apply(PokemonEntity entity, PokemonProperties fixed) {
+    public static void apply(PokemonEntity entity, PokemonProperties fixed, BlockPos pos) {
         CoobaConfig config = Cooba.config();
         if (!config.general.enabled || !config.encounter.enabled) {
             return;
@@ -28,7 +29,7 @@ public final class SpawnEffects {
         if (!(entity.level() instanceof ServerLevel level)) {
             return;
         }
-        Optional<PlayerLookup.Nearest> nearest = PlayerLookup.nearest(level, entity.getX(), entity.getY(), entity.getZ(), config.encounter.attributionRadius);
+        Optional<PlayerLookup.Nearest> nearest = PlayerLookup.nearest(level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, config.encounter.attributionRadius);
         if (nearest.isEmpty()) {
             return;
         }

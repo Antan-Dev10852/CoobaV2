@@ -2,17 +2,13 @@ package antan.cooba.mixin;
 
 import antan.cooba.Cooba;
 import antan.cooba.ability.AbilityEffects;
-import antan.cooba.config.CoobaConfig;
 import antan.cooba.diagnostics.MixinDiagnostics;
 import antan.cooba.diagnostics.MixinMarker;
 import com.cobblemon.mod.common.api.drop.DropEntry;
+import com.cobblemon.mod.common.api.drop.DropTable;
 import com.cobblemon.mod.common.api.drop.ItemDropEntry;
-import com.cobblemon.mod.common.pokemon.Pokemon;
-import kotlin.ranges.IntRange;
-import net.minecraft.server.level.ServerLevel;
+import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -21,22 +17,23 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.IdentityHashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.OptionalDouble;
 
-@Mixin(targets = "com.cobblemon.mod.common.api.drop.DropTable")
-public abstract class DropTableMixin implements MixinMarker {
+@Mixin(targets = "com.cobblemon.mod.common.entity.pokemon.PokemonServerDelegate")
+public abstract class PokemonDeathDropsMixin implements MixinMarker {
     @Shadow(remap = false)
-    public abstract List<DropEntry> getEntries();
+    public abstract PokemonEntity getEntity();
 
     @Unique
     private Map<ItemDropEntry, Float> cooba$originalPercentages;
 
-    @Inject(method = "drop", at = @At("HEAD"), remap = false, require = 0)
-    private void cooba$scaleDropChances(LivingEntity entity, ServerLevel world, Vec3 pos, ServerPlayer player, IntRange amount, Pokemon pokemon, CallbackInfo callbackInfo) {
-        MixinDiagnostics.hit("DropTable");
+    @Inject(method = "doDeathDrops", at = @At("HEAD"), remap = false, require = 0)
+    private void cooba$scaleDropChances(CallbackInfo callbackInfo) {
+        MixinDiagnostics.hit("PokemonServerDelegate");
         cooba$restore();
+        PokemonEntity entity = getEntity();
+        ServerPlayer player = entity.getKiller();
         if (player == null) {
             return;
         }
@@ -44,21 +41,22 @@ public abstract class DropTableMixin implements MixinMarker {
         if (multiplier.isEmpty()) {
             return;
         }
-        CoobaConfig.ItemDrop settings = Cooba.config().itemDrop;
+        DropTable table = entity.getDrops() != null ? entity.getDrops() : entity.getPokemon().getForm().getDrops();
+        double maximum = Cooba.config().itemDrop.maxDropChancePercent;
         Map<ItemDropEntry, Float> originals = new IdentityHashMap<>();
-        for (DropEntry entry : getEntries()) {
+        for (DropEntry entry : table.getEntries()) {
             if (entry instanceof ItemDropEntry itemEntry) {
                 float original = itemEntry.getPercentage();
                 originals.put(itemEntry, original);
-                float scaled = (float) Math.min(settings.maxDropChancePercent, original * multiplier.getAsDouble());
+                float scaled = (float) Math.min(maximum, original * multiplier.getAsDouble());
                 itemEntry.setPercentage(Math.max(original, scaled));
             }
         }
         cooba$originalPercentages = originals;
     }
 
-    @Inject(method = "drop", at = @At("RETURN"), remap = false, require = 0)
-    private void cooba$restoreDropChances(LivingEntity entity, ServerLevel world, Vec3 pos, ServerPlayer player, IntRange amount, Pokemon pokemon, CallbackInfo callbackInfo) {
+    @Inject(method = "doDeathDrops", at = @At("RETURN"), remap = false, require = 0)
+    private void cooba$restoreDropChances(CallbackInfo callbackInfo) {
         cooba$restore();
     }
 
@@ -68,9 +66,7 @@ public abstract class DropTableMixin implements MixinMarker {
         if (originals == null) {
             return;
         }
-        for (Map.Entry<ItemDropEntry, Float> entry : originals.entrySet()) {
-            entry.getKey().setPercentage(entry.getValue());
-        }
+        originals.forEach(ItemDropEntry::setPercentage);
         cooba$originalPercentages = null;
     }
 }

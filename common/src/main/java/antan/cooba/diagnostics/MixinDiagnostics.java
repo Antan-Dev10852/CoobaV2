@@ -12,9 +12,9 @@ public final class MixinDiagnostics {
 
     private static final List<Hook> HOOKS = List.of(
         new Hook("PlayerSpawner", "com.cobblemon.mod.common.api.spawning.spawner.PlayerSpawner", new AtomicLong()),
-        new Hook("SpawnPool", "com.cobblemon.mod.common.api.spawning.detail.SpawnPool", new AtomicLong()),
+        new Hook("SpawnSelector", "com.cobblemon.mod.common.api.spawning.selection.FlatSpawnablePositionWeightedSelector", new AtomicLong()),
         new Hook("PokemonSpawnAction", "com.cobblemon.mod.common.api.spawning.detail.PokemonSpawnAction", new AtomicLong()),
-        new Hook("DropTable", "com.cobblemon.mod.common.api.drop.DropTable", new AtomicLong()),
+        new Hook("PokemonServerDelegate", "com.cobblemon.mod.common.entity.pokemon.PokemonServerDelegate", new AtomicLong()),
         new Hook("PokeRodFishingBobberEntity", "com.cobblemon.mod.common.entity.fishing.PokeRodFishingBobberEntity", new AtomicLong())
     );
 
